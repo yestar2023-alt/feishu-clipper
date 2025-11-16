@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飞书剪藏工具 - 设置</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e6f7ff 100%);
+      color: #1e293b;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px 0;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 32px;
+      border-radius: 16px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #0f172a;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .header p {
+      color: #64748b;
+      font-size: 16px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.8);
+      padding: 24px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      background: rgba(255, 255, 255, 0.7);
+      transition: all 0.2s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #06b6d4;
+      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+      background: rgba(255, 255, 255, 1);
+    }
+
+    .form-textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+
+    .button {
+      background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      margin-right: 12px;
+    }
+
+    .button:hover {
+      background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.25);
+    }
+
+    .button.secondary {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .button.secondary:hover {
+      background: #e2e8f0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .status-indicator {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+
+    .status-connected {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+    }
+
+    .status-disconnected {
+      background: #ef4444;
+      box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+    }
+
+    .test-result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+
+    .test-result.success {
+      background: rgba(34, 197, 94, 0.1);
+      color: #065f46;
+      border-left: 4px solid #10b981;
+    }
+
+    .test-result.error {
+      background: rgba(239, 68, 68, 0.1);
+      color: #991b1b;
+      border-left: 4px solid #ef4444;
+    }
+
+    .field-mapping {
+      background: rgba(255, 255, 255, 0.5);
+      border: 1px solid rgba(6, 182, 212, 0.1);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .mapping-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .mapping-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .mapping-field {
+      min-width: 80px;
+      font-weight: 500;
+      color: #475569;
+    }
+
+    .mapping-arrow {
+      color: #94a3b8;
+    }
+
+    .mapping-column {
+      flex: 1;
+      font-family: monospace;
+      color: #0f172a;
+    }
+
+    .instructions {
+      line-height: 1.8;
+    }
+
+    .instructions h3 {
+      font-size: 16px;
+      margin: 20px 0 12px 0;
+      color: #0f172a;
+    }
+
+    .instructions ol {
+      margin-left: 24px;
+      margin-bottom: 16px;
+    }
+
+    .instructions li {
+      margin-bottom: 8px;
+    }
+
+    .instructions code {
+      background: rgba(6, 182, 212, 0.1);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+      color: #0891b2;
+    }
+
+    .alert {
+      padding: 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .alert.info {
+      background: rgba(59, 130, 246, 0.1);
+      color: #1e40af;
+      border-left: 4px solid #3b82f6;
+    }
+
+    .alert.warning {
+      background: rgba(245, 158, 11, 0.1);
+      color: #92400e;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .toggle {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      background: #cbd5e1;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-switch.active {
+      background: #06b6d4;
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      transition: all 0.3s ease;
+    }
+
+    .toggle-switch.active::after {
+      transform: translateX(20px);
+    }
+
+    .keybinding {
+      display: inline-block;
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🔧 飞书剪藏工具设置</h1>
+      <p>配置您的飞书多维表格连接参数</p>
+    </div>
+
+    <!-- Quick Start Alert -->
+    <div class="alert warning">
+      <strong>⚠️ 首次使用？</strong> 请按照以下步骤完成配置：<br>
+      1. 创建飞书应用并获取凭证<br>
+      2. 配置多维表格参数<br>
+      3. 设置字段映射关系<br>
+      4. 测试连接并保存
+    </div>
+
+    <!-- Connection Settings -->
+    <div class="card">
+      <h2>🔌 连接设置</h2>
+
+      <div class="toggle">
+        <div class="toggle-switch" id="authMethodToggle"></div>
+        <span id="authMethodText">使用个人访问令牌（推荐）</span>
+      </div>
+
+      <!-- Personal Token Method -->
+      <div id="personalTokenSection">
+        <div class="form-group">
+          <label class="form-label">个人访问令牌</label>
+          <input type="password" class="form-input" id="personalToken" placeholder="请输入个人访问令牌">
+          <div class="hint">在飞书开发者平台生成，有效期 25 年</div>
+        </div>
+      </div>
+
+      <!-- App Credentials Method -->
+      <div id="appCredentialsSection" style="display: none;">
+        <div class="form-group">
+          <label class="form-label">App ID</label>
+          <input type="text" class="form-input" id="appId" placeholder="cli_xxxxxxxxxxxxx">
+          <div class="hint">飞书开放平台应用凭证</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">App Secret</label>
+          <input type="password" class="form-input" id="appSecret" placeholder="应用密钥">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          <span class="status-indicator status-disconnected" id="connectionStatus"></span>
+          多维表格 App Token
+        </label>
+        <input type="text" class="form-input" id="appToken" placeholder="bascnxxxxxxxxxxxx">
+        <div class="hint">从表格URL获取，如 https://xxx.feishu.cn/base/<strong>APP_TOKEN</strong>?table=xxx</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">表格 ID (Table ID)</label>
+        <input type="text" class="form-input" id="tableId" placeholder="tblxxxxxxxxxxxxx">
+        <div class="hint">从表格URL获取，如 ?table=<strong>TABLE_ID</strong></div>
+      </div>
+
+      <button class="button secondary" id="saveBtn">保存设置</button>
+    </div>
+
+    <!-- Field Mappings -->
+    <div class="card">
+      <h2>🔄 字段映射</h2>
+
+      <div class="alert info">
+        <strong>💡 提示</strong>：字段名称必须与多维表格中的列名完全一致（区分大小写）
+      </div>
+
+      <div class="field-mapping">
+        <div class="mapping-item">
+          <span class="mapping-field">内容</span>
+          <span class="mapping-arrow">→</span>
+          <input type="text" class="form-input" id="contentField" value="内容">
+        </div>
+
+        <div class="mapping-item">
+          <span class="mapping-field">标题</span>
+          <span class="mapping-arrow">→</span>
+          <input type="text" class="form-input" id="titleField" value="标题">
+        </div>
+
+        <div class="mapping-item">
+          <span class="mapping-field">网页地址</span>
+          <span class="mapping-arrow">→</span>
+          <input type="text" class="form-input" id="urlField" value="网址">
+        </div>
+
+        <div class="mapping-item">
+          <span class="mapping-field">创建时间</span>
+          <span class="mapping-arrow">→</span>
+          <input type="text" class="form-input" id="timeField" value="创建时间">
+        </div>
+
+        <div class="mapping-item">
+          <span class="mapping-field">备注</span>
+          <span class="mapping-arrow">→</span>
+          <input type="text" class="form-input" id="noteField" value="备注">
+        </div>
+      </div>
+
+      <button class="button" id="saveFieldMappings">保存映射</button>
+    </div>
+
+    <!-- Advanced Settings -->
+    <div class="card">
+      <h2>⚡ 高级设置</h2>
+
+      <div class="form-group">
+        <label class="form-label">快捷键设置</label>
+        <div style="font-size: 14px; line-height: 1.8;">
+          <div>• <span class="keybinding">Ctrl</span> + <span class="keybinding">Shift</span> + <span class="keybinding">F</span> - 保存到飞书</div>
+          <div>• <span class="keybinding">Ctrl</span> + <span class="keybinding">Shift</span> + <span class="keybinding">C</span> - 复制选中文本</div>
+          <div>• <span class="keybinding">Esc</span> - 取消选择</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">行为设置</label>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <label style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="autoClosePopup" checked>
+            <span>保存成功后自动关闭弹窗</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="showSelectionToolbar" checked>
+            <span>显示选择工具栏（网页中）</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px;">
+            <input type="checkbox" id="enableNotifications" checked>
+            <span>启用桌面通知</span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="card">
+      <h2>📋 配置说明</h2>
+
+      <div class="instructions">
+        <h3>方式一：个人访问令牌（简单推荐）</h3>
+        <ol>
+          <li>访问飞书开放平台 -> 凭证与基础信息</li>
+          <li>进入用户管理后台，开启开发者模式</li>
+          <li>在开发者工具中生成个人访问令牌</li>
+          <li>将令牌粘贴到上方输入框</li>
+        </ol>
+
+        <h3>方式二：企业自建应用（功能完整）</h3>
+        <ol>
+          <li>在飞书开放平台创建企业自建应用</li>
+          <li>开通权限：
+            <ul style="margin-left: 24px;">
+              <li><code>bitable:app</code>（读写多维表格）</li>
+              <li><code>bitable:record</code>（创建记录）</li>
+            </ul>
+          </li>
+          <li>获取 App ID 和 App Secret</li>
+          <li>应用需被添加为表格协作者（可编辑）</li>
+        </ol>
+
+        <h3>获取表格参数</h3>
+        <ol>
+          <li>打开目标多维表格</li>
+          <li>从URL中提取参数：<br>
+            <code>https://xxx.feishu.cn/base/APP_TOKEN?table=TABLE_ID</code>
+          </li>
+        </ol>
+
+        <h3>创建表格字段（推荐）</h3>
+        <p style="margin-left: 24px; color: #666;">
+          创建以下字段以匹配默认映射（类型均为文本）：<br>
+          • 内容（多行文本）<br>
+          • 标题（单行文本）<br>
+          • 网址（单行文本）<br>
+          • 创建时间（日期）<br>
+          • 备注（多行文本）
+        </p>
+      </div>
+    </div>
+
+    <!-- About -->
+    <div class="card">
+      <h2>ℹ️ 关于插件</h2>
+      <div style="font-size: 14px; color: #666;">
+        <p style="margin-bottom: 12px;">
+          <strong>飞书多维表格剪藏工具</strong> v1.0.0
+        </p>
+        <p style="margin-bottom: 12px;">
+          一键保存网页内容到飞书多维表格，支持：</p>
+        <ul style="margin-left: 24px; margin-bottom: 16px;">
+          <li>网页选中文本快速保存</li>
+          <li>标题、网址自动提取</li>
+          <li>自定义字段映射</li>
+          <li>快捷键操作</li>
+          <li>批量保存支持</li>
+        </ul>
+        <p style="text-align: center; color: #999;">
+          © 2025 - 飞书多维表格剪藏工具
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
